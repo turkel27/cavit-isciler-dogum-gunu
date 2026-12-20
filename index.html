@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>	 İyi ki Doğdun Cavit İşçiler ❤️</title>
+  <!-- Tarayıcı sekmesindeki küçük ikon (emoji olarak) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' 		font-size='90'>❤️</text></svg>" />
+  <!-- Google yazı tipleri: başlıklar için el yazısı, metinler için sade font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Konfeti efektinin çizildiği tam ekran tuval (tıklamaları engellemez) -->
+  <canvas id="konfeti"></canvas>
+
+  <!-- Arka planda yukarı doğru uçan balonlar burada JS ile oluşturulur -->
+  <div id="balonlar" aria-hidden="true"></div>
+
+  <!-- Sağ üstteki müzik butonu: "İyi ki doğdun" melodisini çalar -->
+  <button id="muzikBtn" class="muzik-btn" title="Müziği aç/kapat">🎵</button>
+
+  <!-- ================= 1) GİRİŞ (HERO) BÖLÜMÜ ================= -->
+  <header class="hero">
+    <p class="hero-ust">Bugün dünyanın en güzel günü çünkü...</p>
+    <!-- İsim harf harf animasyonla gelir (harfler JS ile span'e bölünür) -->
+    <h1 id="isim" class="isim">	> Cavit İşçiler ❤️<</h1>
+    <p class="hero-alt">İyi ki Doğdun  ❤️</p>
+
+    <!-- Doğum gününe geri sayım (tarih script.js içindeki AYARLAR'dan gelir) -->
+    <div id="geriSayim" class="geri-sayim">
+      <div><span id="gun">0</span><small>Gün</small></div>
+      <div><span id="saat">0</span><small>Saat</small></div>
+      <div><span id="dakika">0</span><small>Dakika</small></div>
+      <div><span id="saniye">0</span><small>Saniye</small></div>
+    </div>
+    <p id="geriSayimMesaj" class="geri-sayim-mesaj"></p>
+
+    <button id="surprizBtn" class="btn">Sürprizi Aç 🎁</button>
+  </header>
+
+  <!-- ================= 2) PASTA & MUM ÜFLEME ================= -->
+  <section class="bolum pasta-bolum">
+    <h2>Önce bir dilek tut 🕯️</h2>
+    <p class="aciklama">Mumlara tıkla ya da mikrofona doğru üfle!</p>
+
+    <div class="pasta">
+      <!-- Mumlar JS ile eklenir (sayı AYARLAR.mumSayisi) -->
+      <div id="mumlar" class="mumlar"></div>
+      <div class="kat kat-ust"></div>
+      <div class="kat kat-alt"></div>
+      <div class="tabak"></div>
+    </div>
+
+    <button id="mikrofonBtn" class="btn btn-ince">🎤 Üflemek için mikrofonu aç</button>
+    <p id="dilekMesaj" class="dilek-mesaj"></p>
+  </section>
+
+  <!-- ================= 3) FOTOĞRAF GALERİSİ ================= -->
+  <section class="bolum">
+    <h2>Birlikte biriktirdiklerimiz 📸</h2>
+    <p class="aciklama">Fotoğrafa tıkla, büyüsün.</p>
+    <!-- Kartlar script.js içindeki FOTOGRAFLAR listesinden otomatik oluşur -->
+    <div id="galeri" class="galeri"></div>
+  </section>
+
+  <!-- ================= 4) SENİ SEVMEMİN SEBEPLERİ (çevrilen kartlar) ================= -->
+  <section class="bolum">
+    <h2>	Yeni yaşından beklentilerimiz ❤️</h2>
+    <p class="aciklama">Kartlara dokun, arkasını gör.</p>
+    <div id="sebepler" class="sebepler"></div>
+  </section>
+
+  <!-- ================= 5) MEKTUP (daktilo efekti) ================= -->
+  <section class="bolum">
+    <h2>Sana küçük bir not ✉️</h2>
+    <div class="zarf" id="zarf">
+      <div class="zarf-kapak">Açmak için tıkla 💌</div>
+      <!-- Mektup metni AYARLAR.mektup'tan harf harf yazılır -->
+      <p id="mektup" class="mektup"></p>
+    </div>
+  </section>
+
+  <!-- ================= 6) ŞANS KURABİYESİ: yeni yaş için dilek ================= -->
+  <section class="bolum">
+    <h2>Yeni yaşın sana ne getirecek? 🥠</h2>
+    <button id="kurabiyeBtn" class="btn">Kurabiyeyi Kır</button>
+    <p id="kurabiyeMesaj" class="kurabiye-mesaj"></p>
+  </section>
+
+  <footer class="altbilgi">
+    Sevgiyle hazırlandı 💙 <span id="yil"></span>
+  </footer>
+
+  <!-- Fotoğraf büyütme penceresi (lightbox) -->
+  <div id="lightbox" class="lightbox">
+    <span class="lightbox-kapat">&times;</span>
+    <img id="lightboxImg" alt="" />
+    <p id="lightboxYazi"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

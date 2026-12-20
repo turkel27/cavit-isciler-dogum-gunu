@@ -1,0 +1,342 @@
+/* ================= RENK PALETİ =================
+   Tüm renkler buradan yönetilir; bir rengi değiştirirsen bütün site değişir. */
+:root {
+  /* Değişken adları sarı sitesinden kaldı; değerler kırmızı tonları */
+  --sari: #ff4d5a;          /* ana kırmızı */
+  --sari-koyu: #e5383b;     /* butonlar, vurgular */
+  --sari-acik: #ffd6d9;     /* kart arka planları */
+  --krem: #fff5f5;          /* sayfa arka planı */
+  --kahve: #3b0a0f;         /* yazı rengi (koyu bordo, kırmızıyla iyi kontrast) */
+  --turuncu: #a4161a;       /* ikincil vurgu (koyu kırmızı) */
+  --golge: 0 10px 30px rgba(229, 56, 59, 0.35);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: var(--kahve);
+  background: var(--krem);
+  overflow-x: hidden;
+  text-align: center;
+}
+
+h2 {
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 0.5rem;
+}
+
+/* ================= KONFETİ TUVALİ ================= */
+#konfeti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* altındaki butonlara tıklanabilsin */
+  z-index: 50;
+}
+
+/* ================= BALONLAR ================= */
+#balonlar {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2; /* içeriğin önünde süzülür ama tıklamaları engellemez */
+  overflow: hidden;
+}
+.balon {
+  position: absolute;
+  bottom: -120px;
+  width: 50px;
+  height: 64px;
+  border-radius: 50% 50% 48% 48%;
+  opacity: 0.45;
+  animation: yuksel linear infinite;
+}
+/* Balonun ipi */
+.balon::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: 50px;
+  background: rgba(92, 61, 0, 0.3);
+}
+@keyframes yuksel {
+  to { transform: translateY(-120vh) rotate(8deg); }
+}
+
+/* ================= MÜZİK BUTONU ================= */
+.muzik-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 60;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  font-size: 1.4rem;
+  background: var(--sari-koyu);
+  box-shadow: var(--golge);
+  cursor: pointer;
+}
+.muzik-btn.caliyor { animation: titre 0.6s ease-in-out infinite alternate; }
+@keyframes titre { to { transform: scale(1.12) rotate(10deg); } }
+
+/* ================= GENEL BUTON ================= */
+.btn {
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--kahve);
+  background: var(--sari-koyu);
+  border: none;
+  padding: 0.9rem 2rem;
+  border-radius: 50px;
+  box-shadow: var(--golge);
+  cursor: pointer;
+  transition: transform 0.2s;
+  margin-top: 1.5rem;
+}
+.btn:hover { transform: translateY(-3px) scale(1.04); }
+.btn-ince { font-size: 0.95rem; padding: 0.6rem 1.4rem; background: var(--sari-acik); }
+
+/* ================= GİRİŞ (HERO) ================= */
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  /* Sarı tonlarında yumuşak gradyan arka plan */
+  background: radial-gradient(circle at 30% 20%, var(--sari-acik), transparent 60%),
+              radial-gradient(circle at 70% 80%, 	#7fd3ff, transparent 55%),
+              var(--sari);
+}
+.hero-ust { font-size: 1.1rem; opacity: 0.8; }
+.isim {
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(3.5rem, 13vw, 8rem);
+  line-height: 1.1;
+  margin: 0.5rem 0;
+  text-shadow: 3px 3px 0 #fff, 6px 6px 0rgba(11, 94, 215, 0.4);
+}
+/* İsmin her harfi sırayla aşağıdan zıplayarak gelir */
+.isim span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: harfGel 0.6s forwards;
+}
+@keyframes harfGel { to { opacity: 1; transform: translateY(0); } }
+.hero-alt { font-size: 1.5rem; font-weight: 600; }
+
+/* Geri sayım kutuları */
+.geri-sayim { display: flex; gap: 0.8rem; margin-top: 2rem; flex-wrap: wrap; justify-content: center; }
+.geri-sayim div {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(6px);
+  border-radius: 16px;
+  padding: 0.8rem 1rem;
+  min-width: 80px;
+}
+.geri-sayim span { display: block; font-size: 2rem; font-weight: 600; }
+.geri-sayim small { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+.geri-sayim-mesaj { margin-top: 1rem; font-size: 1.3rem; font-weight: 600; }
+
+/* ================= ORTAK BÖLÜM ================= */
+.bolum {
+  position: relative;
+  z-index: 1;
+  padding: 5rem 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.aciklama { opacity: 0.7; margin-bottom: 2rem; }
+
+/* Bölümler ekrana girerken yumuşakça belirir (JS "gorunur" sınıfı ekler) */
+.bolum { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+.bolum.gorunur { opacity: 1; transform: none; }
+
+/* ================= PASTA ================= */
+.pasta { position: relative; width: 260px; margin: 3rem auto 1rem; }
+.mumlar {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  height: 70px;
+  align-items: flex-end;
+}
+.mum {
+  position: relative;
+  width: 12px;
+  height: 50px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(45deg, #fff 0 6px, var(--turuncu) 6px 12px);
+  cursor: pointer;
+}
+/* Mum alevi: titreyen damla şekli */
+.alev {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 14px;
+  height: 22px;
+  margin-left: -7px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(circle at 50% 70%, #fff 10%, #ffd60a 40%, #ff9f1c 80%);
+  box-shadow: 0 0 20px 6px rgba(255, 214, 10, 0.7);
+  animation: alevTitre 0.15s ease-in-out infinite alternate;
+  transition: opacity 0.4s, transform 0.4s;
+}
+@keyframes alevTitre { to { transform: scale(1.08, 0.94) rotate(2deg); } }
+.mum.sondu .alev { opacity: 0; transform: translateY(-15px) scale(0.3); animation: none; }
+
+.kat { margin: 0 auto; border-radius: 12px 12px 6px 6px; }
+.kat-ust {
+  width: 200px;
+  height: 60px;
+  background: #fff;
+  /* Üstten akan sarı krema */
+  box-shadow: inset 0 18px 0 var(--sari), inset 0 22px 0 var(--sari-koyu);
+}
+.kat-alt {
+  width: 260px;
+  height: 80px;
+  background: linear-gradient(#bfe6ff, #7cc8ff);
+  box-shadow: inset 0 14px 0 #fff;
+}
+.tabak { width: 300px; height: 14px; margin: 0 auto 0 -20px; background: #e9e2cf; border-radius: 50%; }
+.dilek-mesaj { margin-top: 1.5rem; font-size: 1.4rem; font-weight: 600; min-height: 2rem; }
+
+/* ================= GALERİ ================= */
+.galeri {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 2rem;
+}
+/* Polaroid tarzı fotoğraf kartları, her biri hafif eğik durur */
+.polaroid {
+  background: #fff;
+  padding: 12px 12px 18px;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(92, 61, 0, 0.15);
+  transform: rotate(var(--aci, 0deg));
+  transition: transform 0.3s;
+  cursor: pointer;
+}
+.polaroid:hover { transform: rotate(0deg) scale(1.05); z-index: 2; }
+.polaroid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; background: var(--sari-acik); }
+.polaroid .tarih {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 2px 10px;
+  border-radius: 20px;
+  background: var(--sari);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.polaroid p { font-family: "Dancing Script", cursive; font-size: 1.4rem; margin-top: 6px; }
+
+/* ================= LIGHTBOX ================= */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: 	rgba(5, 20, 45, 0.9);
+  padding: 2rem;
+  color: #fff;
+}
+.lightbox.acik { display: flex; }
+.lightbox img { max-width: 90vw; max-height: 75vh; border-radius: 8px; border: 6px solid #fff; }
+.lightbox p { font-family: "Dancing Script", cursive; font-size: 1.8rem; margin-top: 1rem; }
+.lightbox-kapat { position: absolute; top: 16px; right: 28px; font-size: 3rem; cursor: pointer; }
+
+/* ================= SEBEP KARTLARI (3D çevirme) ================= */
+.sebepler {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.2rem;
+}
+.kart { height: 150px; perspective: 800px; cursor: pointer; }
+.kart-ic {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+.kart.cevrildi .kart-ic { transform: rotateY(180deg); }
+.kart-on, .kart-arka {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  border-radius: 16px;
+  backface-visibility: hidden;
+  box-shadow: var(--golge);
+}
+.kart-on { background: var(--sari); font-size: 2.6rem; }
+.kart-arka { background: #fff; transform: rotateY(180deg); font-weight: 600; font-size: 0.95rem; }
+
+/* ================= MEKTUP / ZARF ================= */
+.zarf {
+  max-width: 650px;
+  margin: 0 auto;
+  min-height: 220px;
+  background: #fff;
+  border-radius: 16px;
+  border: 3px dashed var(--sari-koyu);
+  padding: 2rem;
+  position: relative;
+  cursor: pointer;
+  text-align: left;
+}
+.zarf-kapak {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: var(--sari);
+  font-size: 1.4rem;
+  font-weight: 600;
+  transition: opacity 0.5s;
+}
+.zarf.acik .zarf-kapak { opacity: 0; pointer-events: none; }
+.mektup { white-space: pre-line; line-height: 1.8; font-size: 1.05rem; }
+/* Daktilo imleci */
+.mektup.yaziyor::after { content: "|"; animation: yanipSon 0.8s infinite; }
+@keyframes yanipSon { 50% { opacity: 0; } }
+
+/* ================= ŞANS KURABİYESİ ================= */
+.kurabiye-mesaj {
+  margin: 2rem auto 0;
+  max-width: 500px;
+  min-height: 3rem;
+  font-family: "Dancing Script", cursive;
+  font-size: 2rem;
+}
+.kurabiye-mesaj.yeni { animation: pat 0.5s ease; }
+@keyframes pat { from { transform: scale(0.5); opacity: 0; } }
+
+.altbilgi { position: relative; z-index: 1; padding: 2rem; background: var(--sari); font-weight: 600; }
+
+/* Küçük ekranlar için ufak düzenlemeler */
+@media (max-width: 500px) {
+  .geri-sayim div { min-width: 64px; padding: 0.6rem; }
+  .geri-sayim span { font-size: 1.5rem; }
+}
